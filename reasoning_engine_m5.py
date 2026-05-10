@@ -1,31 +1,41 @@
-# 成员五：推理引擎核心模块
-class ReasoningEngine:
+import torch
+class BiologicalReasoningEngine:
+    """
+    Reasoning Engine developed by (sxy-ait).
+    Handles biological logical deduction and inference analysis.
+    """
+
     def __init__(self):
-        self.module_name = "Biological Logic Engine"
+        print("[M5] Biological Reasoning Engine Initialized.")
 
-    def run_inference(self, prompt):
+    def infer(self, query):
         """
-        这里写你的逻辑推导过程。
-        比如判断：缺乏氮元素 -> 影响光合作用 -> 叶子变黄。
+        Main inference interface for the reasoning module.
         """
-        print(f"正在分析生物逻辑: {prompt}")
+        # Mock Knowledge Base for Biological Logic
+        logic_map = {
+            "nitrogen deficiency": "chlorophyll synthesis inhibited -> leaf yellowing",
+            "insufficient light": "photosynthesis reduced -> stunted growth",
+            "overwatering": "root hypoxia -> root rot"
+        }
 
-        # 模拟思维链 (Chain of Thought)
-        reasoning_chain = [
-            "分析输入实体：植物, 氮元素",
-            "检索生物规则：氮是叶绿素合成的关键",
-            "执行因果推导：缺乏氮 -> 叶绿素不足 -> 颜色改变"
-        ]
+        # Simple heuristic matching
+        result = "No matching biological logic found. Escalating to semantic layer."
+        for key in logic_map:
+            if key in query.lower():
+                result = logic_map[key]
+                break
 
         return {
-            "status": "Success",
-            "chain": reasoning_chain,
-            "conclusion": "该植物极可能出现叶片失绿变黄现象。"
+            "module": "Reasoning_Engine_M5",
+            "query": query,
+            "logic_chain": result,
+            "status": "Success"
         }
 
 
-# 测试代码
 if __name__ == "__main__":
-    re = ReasoningEngine()
-    result = re.run_inference("植物缺乏氮元素会怎样？")
-    print(result)
+    # Local unit test
+    engine = BiologicalReasoningEngine()
+    test_query = "What happens if a plant suffers from nitrogen deficiency?"
+    print(engine.infer(test_query))
